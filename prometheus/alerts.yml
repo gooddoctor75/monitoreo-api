@@ -1,0 +1,33 @@
+groups:
+  - name: api_alerts
+    rules:
+
+      # Alerta 1 — Latencia alta
+      - alert: LatenciaAltaDetectada
+        expr: rate(http_request_duration_seconds_sum[1m]) / rate(http_request_duration_seconds_count[1m]) > 1.5
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latencia alta detectada"
+          description: "Un endpoint tiene latencia mayor a 1.5 segundos por más de 30 segundos."
+
+      # Alerta 2 — Tasa de errores alta
+      - alert: TasaErroresAlta
+        expr: rate(http_errors_total[1m]) > 0.05
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Tasa de errores elevada"
+          description: "Se están generando más de 0.05 errores por segundo."
+
+      # Alerta 3 — Memoria alta
+      - alert: UsoMemoriaAlto
+        expr: app_memory_usage_bytes > 100000000
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Uso de memoria alto"
+          description: "La aplicación está usando más de 100MB de memoria."
